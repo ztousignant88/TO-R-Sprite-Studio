@@ -1,4 +1,4 @@
-SPRITE STUDIO
+TO:R Sprite Studio
 Tactics Ogre Reborn  /  Battle sprite editor and preview
 
 Quick start on Windows

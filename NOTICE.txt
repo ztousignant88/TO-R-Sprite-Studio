@@ -1,4 +1,4 @@
-Sprite Studio includes adapted JavaScript readers from TO:R Editor (GNU GPL version 3).
+TO:R Sprite Studio includes adapted JavaScript readers from TO:R Editor (GNU GPL version 3).
 https://github.com/ztousignant88/tor-reborn-editor
 
 The game format and archive readers draw on the work of Rick (gibbed).

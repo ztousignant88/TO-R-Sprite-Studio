@@ -110,5 +110,5 @@ async function start(){
  }
  requestAnimationFrame(animate)
 }
-start().catch(e=>{console.error(e);toast('Could not load Sprite Studio. Open this HTML in an up-to-date desktop browser. '+e.message)})
+start().catch(e=>{console.error(e);toast('Could not load TO:R Sprite Studio. Open this HTML in an up-to-date desktop browser. '+e.message)})
 

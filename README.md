@@ -1,12 +1,12 @@
-# Sprite Studio for Tactics Ogre: Reborn
+# TO:R Sprite Studio
 
-Draw a battle sprite, play its walk cycle and check where a weapon lands before importing it into a mod. Sprite Studio runs locally in a desktop browser and works with humanoids and large monsters.
+Draw a battle sprite, play its walk cycle and check where a weapon lands before importing it into a mod. TO:R Sprite Studio runs locally in a desktop browser and works with humanoids and large monsters.
 
-**[Download Sprite-Studio.zip](https://github.com/ztousignant88/tor-reborn-sprite-studio/releases/latest/download/Sprite-Studio.zip)** · [Full user guide and keyboard shortcuts](src/Readme.txt) · [Releases](https://github.com/ztousignant88/tor-reborn-sprite-studio/releases)
+**[Download TO-R-Sprite-Studio.zip](https://github.com/ztousignant88/TO-R-Sprite-Studio/releases/latest/download/TO-R-Sprite-Studio.zip)** · [Full user guide and keyboard shortcuts](src/Readme.txt) · [Releases](https://github.com/ztousignant88/TO-R-Sprite-Studio/releases)
 
 ## Get started
 
-1. Download **Sprite-Studio.zip** from Releases and extract the folder.
+1. Download **TO-R-Sprite-Studio.zip** from Releases and extract the folder.
 2. Open **Sprite Studio.html** in a current version of Chrome or Edge. You can start with a blank sprite, drop in a PNG or open **Weapons**.
 3. To see your installed sprites and equipment, choose **Locate game folder** and select the **Tactics Ogre Reborn** folder or its **Data** folder. In Steam, use **Manage → Browse local files** to find it.
 

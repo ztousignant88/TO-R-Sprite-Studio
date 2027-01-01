@@ -251,7 +251,7 @@ let addr,expiry
 server.listen(0,'127.0.0.1',()=>{
  addr='127.0.0.1:'+server.address().port
  let url='http://'+addr+'/'+ticket
- console.log('Sprite Studio   '+url)
+ console.log('TO:R Sprite Studio   '+url)
  console.log('Runs locally. You can close this window after the page opens. To reload later, launch again.')
  if(!process.argv.includes('--test'))spawn('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true,stdio:'ignore'}).unref()
  expiry=setTimeout(()=>server.close(),90*60*1000)
