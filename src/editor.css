@@ -1,0 +1,88 @@
+#helpers{margin:11px 0 0;width:100%;color:var(--a);height:32px;font-size:13px}
+#aux{width:1020px;height:min(810px,95dvh);max-height:96dvh;background:var(--panel)}#aux[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.auxName{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#auxMain{display:grid;grid-template-columns:minmax(0,1fr) 285px;min-height:0}
+#fxStage{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#fxStage>.row{padding:10px 16px;gap:8px;flex-wrap:wrap}
+#fxStage .row button,#fxStage select{font-size:13px;height:33px}
+#fxMat{background:#11161b;display:grid;place-items:center;min-height:0;overflow:hidden;border-block:1px solid var(--border)}
+#fxCanvas{background:repeating-conic-gradient(#394651 0 25%,#424f5a 0 50%) 0 0 / 24px 24px;outline:1px solid #647480;touch-action:none;cursor:crosshair}
+#fxCaption{color:var(--a);font:13px Consolas,monospace}#fxTools{padding:16px 18px;overflow-y:auto;border-left:1px solid var(--border);font-size:13px}
+#fxTools h3{margin:0 0 12px}#fxTools h3:not(:first-child){margin-top:20px}
+#fxTools .row{gap:8px;margin:9px 0 13px;justify-content:space-between}#fxWalk{flex:1}
+#fxTools select,#fxTools .auxReset{width:100%}#fxTools p{font-size:12px;line-height:1.55;color:#afc0cb;margin:14px 0 0}
+#fxTools #fxMsg{padding:10px;background:#1f3533;color:#a5edd9;border-radius:7px}
+.auxRange{display:block;margin:15px 0}.auxRange output{float:right;color:var(--a);font:13px Consolas,monospace}.auxRange input{display:block;width:100%;margin-top:8px}
+@media(max-width:750px){#auxMain{display:block;overflow:auto}#fxStage{height:70vh}#fxTools{max-width:380px;margin:auto}.auxName{display:none}}
+#gearPick{width:100%;height:32px;margin:10px 0 1px;font-size:12px;padding:0 6px;text-overflow:ellipsis}#gearinfo button{font-weight:600}#gearinfo #editWeapon{padding:0}
+#game{color:var(--a)}#query{flex:1}#actors{grid-template-columns:repeat(auto-fill,minmax(153px,1fr))}#actors .card canvas{max-height:105px}#actors .card span{font:11px Consolas,monospace}#content .gameBar{position:sticky;top:66px;z-index:2;background:#1c2329;padding:9px 0;margin-top:-10px}
+#content>#choose{margin-top:14px}#content>button:not(#choose){display:inline-flex;margin-right:8px}#geartext{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}#gearinfo{gap:3px}#editWeapon{padding:0 5px}#welcome #newBlank{margin:-8px 0 9px}
+#editor{width:1320px;max-width:97vw;height:min(960px,96dvh);max-height:96dvh;overflow:hidden;background:var(--panel);border:1px solid #46525c}
+#editor[open]{display:grid;grid-template-rows:auto 1fr}
+.edhead{border-bottom:1px solid var(--border);padding:12px 18px;gap:10px}.edhead>svg{color:var(--a)}.edhead strong{font-size:17px;white-space:nowrap}#edName{color:#b4c4ce;border-left:1px solid #46525c;padding-left:12px;margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edbody{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(274px,24vw,318px)}
+#drawing{min-width:0;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto}
+.edworkspace{grid-row:3}#edstatus{grid-row:4}#film{grid-row:5}
+#refBar{grid-row:2;background:#182128;border-bottom:1px solid var(--border);padding:7px 14px;color:var(--muted);font-size:12px}
+#refBar .row{flex-wrap:wrap;gap:8px}
+#refBar i{display:block;width:10px;height:10px;border-radius:50%;border:2px solid #ffd073}
+#refBar #refFeet i{height:3px;width:12px;background:#60eed8;border:none;border-radius:2px}
+#refGrip span{font-size:19px;line-height:1;color:#64c4ff;font-weight:bold}
+#refGrip.noContact span{opacity:.55}
+#refBar label{display:flex;gap:8px;align-items:center;margin-left:5px}
+#refBar output{min-width:33px}
+#refBar input{width:clamp(65px,8vw,124px)}
+#editor #refBar button,#editor #refBar select{height:27px;padding:0 8px;font-size:12px}
+#refReadout{margin-left:auto;font:12px Consolas,monospace;cursor:help}
+#inspector #bodyPaletteRow{padding-top:10px;gap:10px;font-size:13px}
+#bodyPalette{width:68%;height:30px;font-size:12px}
+#previewHint{margin-top:6px;line-height:1.4;color:var(--a)}
+#localPaletteHint{margin-top:9px;line-height:1.5}#localPaletteHint b{color:var(--text)}
+#convertBody{width:100%;height:32px;margin-top:11px;font-size:13px}
+.mapPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mapPair figure{margin:0;background:#141d24;border:1px solid #415361;border-radius:8px;overflow:hidden}
+.mapPair canvas{display:block;width:100%;background:repeating-conic-gradient(#293944 0 25%,#334551 0 50%) 0 0 / 22px 22px}
+.mapPair figcaption{padding:7px;text-align:center;font-size:13px}
+#mapResult,#content #mapStats{color:var(--a)}
+#content #mapStats{margin:12px 0 8px;font-size:13px}
+#edbar{gap:8px;padding:10px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+#editor select,#edbar button,#editor .edbody button{font-size:13px;height:33px;padding:0 10px}
+#edbar #edUndo,#edbar #edRedo,#edbar #edMore,#edbar #edLess{font-size:20px;font-weight:400}
+#edbar #edFit{width:52px}#edbar #brush{width:80px}
+.edworkspace{display:grid;grid-template-columns:66px minmax(0,1fr);min-height:0}
+#pencils{padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:5px;border-right:1px solid var(--border);overflow-y:auto}
+#editor #pencils button{height:37px;width:42px;min-height:31px;font-size:11px;padding:0;color:#d4dfe5;background:transparent;border-color:transparent}
+#editor #pencils button:hover{background:#2b3a44}
+#editor #pencils button[aria-pressed=true]{background:#254640;color:var(--a);border-color:#427668}
+#editor #pencils #edClear{color:#efaa92}#pencils b{width:32px;border-bottom:1px solid var(--border);margin:5px 0}
+#edScroll{background:#11161a;overflow:auto;overscroll-behavior:contain;min-height:0}
+#edMat{display:flex;align-items:center;justify-content:center;width:max-content;height:max-content;min-width:100%;min-height:100%;padding:8px}
+#pixelGrid{touch-action:none;background:repeating-conic-gradient(#394651 0 25%,#424f5a 0 50%) 0 0 / 24px 24px;box-shadow:0 0 0 1px #647480}
+#edstatus{border-block:1px solid var(--border);font:12px Consolas,monospace;color:var(--muted);gap:12px;min-height:37px;padding:3px 15px;flex-wrap:wrap}#edFrame{color:var(--a)}#editor #piece{height:26px}
+#film{display:flex;overflow-x:auto;padding:12px;gap:6px;background:#151a1f}
+#editor #film button{flex:none;height:auto;flex-direction:column;gap:2px;padding:4px 6px;min-width:56px;font:11px Consolas,monospace;color:#bdc9d4}#film canvas{height:49px;width:49px}#editor #film .active{color:var(--a);border-color:var(--a);background:#213937}
+#edaside{border-left:1px solid var(--border);padding:14px 17px;overflow:auto;min-height:0}#edaside h3{font-size:14px}#editor #edLink{font-size:12px;color:var(--a);padding:0}
+#liveBox{position:relative;border-radius:8px;background:radial-gradient(#394957,#25333e);overflow:hidden;margin:5px 0 8px}
+#livePreview{object-fit:contain;width:100%;height:clamp(112px,19vh,202px)}
+#editor #edPlay{position:absolute;left:8px;bottom:8px;height:29px;padding:0 7px;background:#14191dcb}
+#edNow{position:absolute;right:9px;bottom:10px;color:#d4e3ee;font:12px Consolas,monospace}
+#edAction{width:100%}.paletteTitle{margin:17px 0 9px}#edPal{width:69%}
+#usedRow{margin:1px 0 9px}#usedRow small{font-size:11px;color:#b6c9d4}#usedInCell{display:flex;gap:2px;flex-wrap:wrap;max-height:54px;overflow-y:auto;margin-top:4px}
+#editor #usedInCell button{padding:0;width:16px;height:16px;border:1px solid #f2faff21;border-radius:2px}
+#editor #usedInCell button:hover{border-color:white}
+#paletteGrid{display:grid;grid-template-columns:repeat(16,1fr);gap:1px;background:#11161b;border:1px solid #101418}
+#editor #paletteGrid button{padding:0;border:none;aspect-ratio:1;height:auto;border-radius:1px}
+#editor #paletteGrid button:disabled{background:repeating-conic-gradient(#46535f 0 25%,#627384 0 50%) 0 0/8px 8px}
+#editor #paletteGrid button:hover,#editor #paletteGrid .selected{outline:2px solid #fff;box-shadow:inset 0 0 0 1px black;z-index:1}
+#inkBox{margin:11px 0 6px;gap:9px;font:13px Consolas,monospace}#ink{width:31px;height:29px;background:none;border:0;padding:0;opacity:1;cursor:pointer}
+#slot{color:#afc1cc}#edHint,.keyNotes{font-size:12px;line-height:1.5;color:#acbecb}.keyNotes{margin-top:10px;color:#94a4af}
+@media(max-height:780px){#edaside{padding:7px 13px}#livePreview{height:110px}.paletteTitle{margin:8px 0}#paletteGrid{max-width:240px}#pencils{gap:1px;padding:4px}#editor #pencils button{height:30px;min-height:28px}#film canvas{height:38px;width:38px}#film{padding:6px}.edhead{padding:8px 15px}#edbar{padding:7px 12px}}
+@media(max-width:940px){header{gap:6px;padding:0 10px}.brand small,#help span,.rule{display:none}header button{padding:0 8px;font-size:12px}.brand strong{font-size:15px}}
+@media(max-width:740px){header{flex-wrap:wrap;height:auto;padding:9px}.edbody{display:block;overflow-y:auto}#drawing{height:70dvh;min-height:500px}#edaside{max-width:390px;margin:auto;overflow:visible}.edhead{flex-wrap:wrap;gap:5px}#edName{display:none}#edbar{gap:4px}#edstatus{gap:6px}.edhead button{font-size:12px}.edworkspace{grid-template-columns:51px minmax(0,1fr)}#content .gameBar{top:64px}#content #query{width:100%;flex-basis:100%}}
+
+#gameCount:empty{display:none}#gameCount{background:#16262b;color:var(--a);font-size:11px;padding:2px 6px;border-radius:6px}
+#welcome{padding:10px 16px;overflow:auto;align-content:safe center}#welcome button{margin:6px 0;min-width:192px}#welcome #newBlank{margin:6px 0}#welcome p{margin-bottom:9px}#welcome p.small{font-size:12px;max-width:330px}#scanProgress{width:100%}
+#content .gameBar{gap:10px;flex-wrap:wrap}
+@media(max-width:1120px){header{gap:6px;padding:0 10px}.brand small,#help span,.rule{display:none}header button{padding:0 8px;font-size:12px}.brand strong{font-size:15px}}
+@media(max-height:850px){#welcome .dropicon{display:none}#welcome h1{font-size:20px}#welcome button{margin:3px 0}}
+@media(max-width:885px){header{flex-wrap:wrap;height:auto;padding-block:8px}header .spacer{min-width:15px}}

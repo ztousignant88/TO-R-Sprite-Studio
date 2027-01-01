@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Sprite Studio • Tactics Ogre Reborn</title>
+<style>@@CSS@@</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges"><path fill="#338a88" d="M2 20h4v-3h6v-3h12v3h6v3h4v7h-6v3h-6v3h-8v-3H8v-3H2z"/><path fill="#133639" d="M2 15h32v8h-6v3h-6v3h-8v-3H8v-3H2z"/><path fill="#66e0c4" d="M2 13h5v-3h6V7h10v3h6v3h5v6h-6v3h-6v3h-8v-3H8v-3H2z"/><path fill="#215753" d="M8 15h5v-3h10v3h5v3h-6v3h-8v-3H8z"/><path fill="#faeab8" d="M22 1h4v5h5v4h-5v5h-4v-5h-5V6h5z"/></svg><div><strong>Sprite Studio</strong><small>TACTICS OGRE REBORN</small></div></div>
+<div class="spacer"></div><button class="plain" id="help" title="Help and keyboard shortcuts"><i i="help"></i><span>Help</span></button><b class="rule"></b>
+<button id="game" title="Locate your game folder to load units, palettes and weapons"><i i="grid"></i>Game sprites<span id="gameCount"></span></button><button id="armory" title="Browse, draw and test weapon sheets"><i i="sword"></i>Weapons</button><button id="open"><i i="folder"></i>Open sheets</button><button id="edit" disabled><i i="pencil"></i>Edit pixels</button><button class="primary" id="save"><i i="export"></i>Export GIF</button></header>
+<main>
+<aside id="library">
+<div class="unit"><canvas id="portrait" width="86" height="94"></canvas><div><button class="plain" id="switch"><span id="unitName">Open a sprite</span><i i="down"></i></button><p id="kind">No sheets loaded</p></div></div>
+<div class="searchbox"><i i="search"></i><input type="search" id="find" placeholder="Find animation" aria-label="Find animation"><kbd>/</kbd></div>
+<div class="listbar"><b>Animations</b><span id="count"></span><button class="plain" id="expand" title="Expand all groups"><i i="expand"></i></button></div>
+<div id="list"></div>
+<div class="libfoot"><button id="overview"><i i="grid"></i>Animation sheet</button></div>
+</aside>
+<section id="space">
+<div class="bar"><h2 id="action">Preview</h2><span id="aid" class="tag"></span><div class="spacer"></div>
+<div class="seg" id="directions" aria-label="Direction"><button title="Front right" data-dir="0"><i i="se"></i></button><button title="Front left" data-dir="1"><i i="sw"></i></button><button title="Rear left" data-dir="2"><i i="nw"></i></button><button title="Rear right" data-dir="3"><i i="ne"></i></button></div>
+<button class="plain" id="full" title="Enlarge stage (F)"><i i="full"></i></button></div>
+<div id="stage">
+<canvas id="screen"></canvas>
+<div id="stLeft" class="over"><span class="led"></span><span id="status">Ready</span></div>
+<div id="stRight" class="over"><button id="bg" title="Change background"><i i="checker"></i></button><button id="guides" title="Toggle pivot guides (G)"><i i="cross"></i></button><button id="skin" title="Show previous pose (O)"><i i="onion"></i></button></div>
+<div id="stBottom" class="over"><button id="minus" title="Zoom out">−</button><button id="fit" title="Fit animation to stage">Fit</button><button id="plus" title="Zoom in">+</button></div>
+<span class="over" id="coords"></span><div id="warn" hidden></div>
+<div id="welcome" hidden><div class="dropicon"><i i="layers"></i></div><h1>Preview your sprite</h1><p>Drop both body PNGs or a single grid here.</p><button class="primary" id="connect"><i i="folder"></i>Locate game folder</button><button id="start"><i i="folder"></i>Choose sheets</button><button id="newBlank">New blank sprite</button><p class="small">You can also run Start Sprite Studio.cmd for automatic loading.</p></div></div>
+<div id="transport">
+<div class="controls"><button id="restart" title="Restart (Home)" class="plain"><i i="rewind"></i></button><button id="prev" title="Previous frame (←)" class="plain"><i i="prev"></i></button>
+<button id="play" title="Play or pause (Space)" class="primary"><i i="pause"></i></button><button id="next" title="Next frame (→)" class="plain"><i i="next"></i></button>
+<button id="loop" title="Loop animation (L)" class="plain" aria-pressed="true"><i i="loop"></i></button>
+<div class="spacer"></div><span id="time"></span><div class="spacer"></div>
+<select id="rate" title="Playback speed" aria-label="Playback speed"><option value=".125">⅛×</option><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="snapshot" class="plain" title="Save transparent PNG of current frame"><i i="camera"></i></button></div>
+<div class="seekrow"><input id="seek" aria-label="Animation tick" type="range" value="0" min="0" max="47"><span id="ticks"></span></div>
+<div class="striptitle"><b>Frames</b><span id="fcount"></span><div class="spacer"></div><span id="duration"></span></div>
+<div id="strip"></div></div>
+</section>
+<aside id="inspector">
+<section><div class="row"><h3>Sprite sheet</h3><div class="spacer"></div><button class="plain" id="locate" title="Show source PNG and highlighted cells"><i i="cross"></i></button><button id="poses" title="Inspect individual poses" class="plain"><i i="enlarge"></i></button></div>
+<button id="map" title="Inspect all poses"><canvas id="atlas"></canvas></button>
+<div class="row note"><span id="size"></span><div class="spacer"></div><span id="coverage"></span></div>
+<label id="bodyPaletteRow" class="row" hidden>Palette<select id="bodyPalette" aria-label="Sprite palette"></select></label>
+<div id="previewHint" class="note" hidden>Preview only. Edit pixels opens the sheet colours.</div>
+<div id="localPaletteHint" class="note" hidden>Using the PNG’s own palette. Select <b>Game sprites</b> to locate the game palettes.</div>
+<button id="convertBody" hidden>Convert to game palette…</button>
+<button id="helpers" disabled>Water &amp; aura</button><div class="row current"><b id="poseNo">Pose</b><span class="spacer"></span><span id="poseName"></span></div></section>
+<section id="gear"><div class="row"><h3>Weapon offset</h3><div class="spacer"></div><button id="reset" title="Reset weapon height" class="plain"><i i="reset"></i></button></div>
+<div class="row gap"><input type="range" min="-12" max="12" value="0" id="raise" aria-label="Weapon offset slider"><div class="seg" id="stepper"><button id="less">−</button><input type="number" min="-128" max="127" id="height" aria-label="Weapon offset" value="0"><button id="more">+</button></div></div>
+<div class="row note"><span id="heightInfo"></span><button class="link" id="compare" hidden>Show 0</button><button class="link" id="checkGrip">Check grip</button></div>
+<label class="row"><span>Show weapon</span><input id="equipment" type="checkbox" checked></label>
+<select id="gearPick" aria-label="Game weapon" hidden></select><div class="row note" id="gearinfo"><span id="geartext">Training weapons</span><button class="link" id="editWeapon">Edit weapon</button><button class="link" id="custom">Load weapon</button></div></section>
+<section><h3>Stage</h3>
+<label class="row">Ground tile<input type="checkbox" checked id="tile"></label>
+<label class="row">Pivot guides<input type="checkbox" id="pivot"></label>
+<label class="row">Onion skin<input type="checkbox" id="onion"></label>
+<div class="row">Background<div id="swatches"></div></div>
+</section></aside>
+</main>
+<div id="drop" hidden>Drop your sheets to preview</div><div id="toast" hidden role="status"></div>
+<dialog id="dialog"><div class="title"><h2 id="dTitle"></h2><div class="spacer"></div><button class="plain" id="close" title="Close"><i i="close"></i></button></div><div id="content"></div></dialog>
+<input type="file" id="dataFiles" webkitdirectory multiple hidden><input type="file" accept="image/png,.png,.html" multiple hidden id="files"><input type="file" accept="image/png" hidden id="gearfile">
+<dialog id="weapons" aria-label="Weapons"></dialog>
+<dialog id="aux" aria-label="Water and aura"></dialog><dialog id="editor" aria-label="Pixel editor"></dialog>
+<script type="application/json" id="light">"@@LIGHT@@"</script><script type="application/json" id="motion">"@@MOTION@@"</script><script type="application/json" id="samples">@@SAMPLES@@</script>
+<script>'use strict';
+@@JS@@
+</script></body></html>

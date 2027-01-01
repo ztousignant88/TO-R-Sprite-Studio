@@ -1,0 +1,65 @@
+#weapons{width:1060px;height:min(795px,94dvh);max-width:97vw;max-height:96dvh;overflow:hidden;background:var(--panel)}
+#weapons[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.armHead{gap:10px;padding:14px 18px;border-bottom:1px solid var(--border)}
+.armHead>svg{color:var(--a)}.armHead strong{font-size:18px}#armClose{padding:0 9px;margin-left:3px}
+.armBody{display:grid;grid-template-columns:283px minmax(0,1fr);min-height:0}
+#armShelf{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;overflow:hidden;border-right:1px solid var(--border);background:#151c21}
+#armFilters{display:grid;gap:8px;padding:14px 12px 10px}
+#armSearch,#armType{width:100%;min-width:0;height:34px;padding:0 10px;background:#10161b;border:1px solid #36454f;border-radius:7px;font:13px 'Segoe UI',sans-serif}
+#armSources button{flex:1;padding:0 4px;font-size:12px}
+#armGame{margin:8px;color:var(--a);font-size:13px}
+#armList{overflow:auto;padding:0 8px;scrollbar-gutter:stable;min-height:0}
+#armTotal,#armSize,#armMeta,#armPal,#armMessage,.armEmpty{font-size:12px;color:var(--muted)}
+.armEmpty{padding:12px;line-height:1.55}
+.armRow{border:1px solid transparent;background:none;justify-content:flex-start;gap:10px;height:62px;width:100%;padding:6px 9px;text-align:left}
+.armRow span{min-width:0}.armRow b,.armRow small{display:block;overflow:hidden;text-overflow:ellipsis}
+.armRow b{font-size:14px;font-weight:550}.armRow small{margin-top:4px;font-size:12px;font-weight:400;color:#a5b4c0}
+.armRow canvas{background:#242f38;width:44px;height:44px;flex:none;border-radius:5px}
+.armRow[aria-pressed=true]{border-color:#337b6a;background:#1b3735}
+#armMain{padding:20px 22px;min-width:0;overflow-y:auto}
+#armInfo{gap:9px;margin-bottom:16px;flex-wrap:wrap}
+#armInfo>div:first-child{min-width:0;flex:1 1 185px}
+#armName{font-size:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#armMeta{margin-top:4px}
+#armPanel{display:grid;grid-template-columns:minmax(0,1fr) 195px;gap:18px}
+#armMotion{position:relative;background:radial-gradient(ellipse at 50% 38%,#3c5260,#202b35 75%);border:1px solid #3a4c57;border-radius:10px;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#armCanvas{width:100%;height:clamp(228px,34vh,300px);object-fit:contain;align-self:center}
+#armReadout{position:absolute;left:12px;top:10px;background:#12191fbf;padding:4px 8px;font:12px Consolas,monospace;color:#ceebe4;border-radius:5px}
+#armTransport{background:#151e24;gap:6px;padding:9px;border-top:1px solid #34414a}
+#armTransport button,#armSettings .seg button{height:30px;width:30px;padding:0}
+#armTime{font:12px Consolas,monospace;color:#bcd0d9;white-space:nowrap}
+#armSeek,.wpNavigation input[type=range]{min-width:36px;flex:1;width:100%}
+#armSettings{display:flex;flex-direction:column;gap:11px;justify-content:space-between}
+#armSettings label,.armForm label{display:block;color:#b7c3ce;font-size:12px}
+#armSettings select,.armForm select,.armForm input{margin-top:5px;width:100%;display:block;height:33px;font-size:13px;color:#f0f5f9}
+#armSettings .seg{margin-top:5px}#armOffset{background:none;border:none;width:100%;text-align:center;height:26px}
+#armPx{float:right;color:var(--a)}#armApply{color:var(--a);font-size:13px}
+.armLabel{margin:20px 0 11px;gap:12px}.armLabel h3{font-size:14px}
+#armCells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:225px;overflow-y:auto}
+#armCells button{position:relative;padding:4px;background:repeating-conic-gradient(#26323d 0 25%,#2b3843 0 50%) 0 0 / 18px 18px;height:clamp(82px,13vh,132px)}
+#armCells button.lit{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}#armCells button:hover{border-color:#e7f2ff}
+#armCells canvas{max-width:100%;height:100%;object-fit:contain}#armCells small{position:absolute;top:5px;left:6px;color:#b8c9ce;font:12px Consolas,monospace}
+#armMessage{display:block;margin-top:9px;line-height:1.5}
+#armCreate{width:420px}.armForm{padding:20px;display:grid;gap:14px}.armForm p{font-size:13px;color:var(--muted)}
+.armForm #armError{color:#ffb5a0}.armForm #armError:empty{display:none}
+#editor.weaponDrawing #edaside{background:#182126}
+#editor.weaponDrawing #edbar{gap:6px;padding:9px}
+#editor.weaponDrawing #wpGrip[aria-pressed=true]{color:var(--amber)}
+#editor.weaponDrawing #film .inMotion{box-shadow:inset 0 -3px var(--a)}
+#editor.weaponDrawing #film .notUsed:not(.active){opacity:.54}
+#editor.weaponDrawing #film canvas{width:58px;height:58px}
+.wpNavigation{gap:7px;margin-top:9px;justify-content:space-between;font-size:12px;color:var(--muted)}
+#editor .wpNavigation button{padding:0 7px;height:26px}.wpNavigation label{display:flex;gap:6px;align-items:center}
+#editor #wpDir{min-width:0;max-width:55%;font-size:12px;height:30px}
+#wpOffset{width:56px;padding:0 3px;height:30px;text-align:center;color:var(--text)}
+#wpUsage{font:12px/1.4 Consolas,monospace;margin-top:9px;color:var(--a)}
+@media(max-width:950px){.armBody{grid-template-columns:235px minmax(0,1fr)}#armMain{padding:14px}#armPanel{grid-template-columns:minmax(0,1fr) 160px;gap:10px}#armTime{display:none}#armFilters{min-width:0}}
+@media(max-width:760px){#weapons[open]{display:block;overflow-y:auto}.armBody{display:block}#armShelf{height:285px}.armHead{flex-wrap:wrap;padding:9px;gap:4px}.armHead button{font-size:12px;padding:0 7px}#armTotal,.armHead>svg{display:none}#armPanel{display:block}#armSettings{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}#armSettings label{min-width:0}#armApply{grid-column:1/-1}}
+@media(max-height:790px){.armHead{padding-block:9px}#armMain{padding-block:12px}#armInfo{margin-bottom:12px}#armSettings{gap:6px}#armCells button{height:88px}.armLabel{margin:14px 0 8px}}
+
+#armCells:has(button:nth-child(5)){max-height:none}#armCells:has(button:nth-child(5)) button{height:clamp(60px,calc((94dvh - 479px) / 3),83px)}
+#armMain{scrollbar-gutter:stable}
+#armInfo{position:sticky;top:-20px;padding-block:10px;background:var(--panel);z-index:1;margin-top:-10px;margin-bottom:7px}
+@media(max-height:790px){#armInfo{top:-12px}#armCells:has(button:nth-child(5)) button{height:clamp(56px,calc((94dvh - 527px) / 3),69px)}}
+@media(max-width:950px){#armInfo{top:-14px}}
+@media(max-width:760px){#armInfo{position:static}}
