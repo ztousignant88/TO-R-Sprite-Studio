@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; worker-src blob:; base-uri 'none'; form-action 'none'">
 <title>TO:R Sprite Studio</title>
 <style>@@CSS@@</style></head>
 <body>
 <header><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true" shape-rendering="crispEdges"><path fill="#338a88" d="M2 20h4v-3h6v-3h12v3h6v3h4v7h-6v3h-6v3h-8v-3H8v-3H2z"/><path fill="#133639" d="M2 15h32v8h-6v3h-6v3h-8v-3H8v-3H2z"/><path fill="#66e0c4" d="M2 13h5v-3h6V7h10v3h6v3h5v6h-6v3h-6v3h-8v-3H8v-3H2z"/><path fill="#215753" d="M8 15h5v-3h10v3h5v3h-6v3h-8v-3H8z"/><path fill="#faeab8" d="M22 1h4v5h5v4h-5v5h-4v-5h-5V6h5z"/></svg><div><strong>TO:R Sprite Studio</strong><small>TACTICS OGRE REBORN</small></div></div>
 <div class="spacer"></div><button class="plain" id="help" title="Help and keyboard shortcuts"><i i="help"></i><span>Help</span></button><b class="rule"></b>
-<button id="game" title="Locate your game folder to load units, palettes and weapons"><i i="grid"></i>Game sprites<span id="gameCount"></span></button><button id="armory" title="Browse, draw and test weapon sheets"><i i="sword"></i>Weapons</button><button id="open"><i i="folder"></i>Open sheets</button><button id="edit" disabled><i i="pencil"></i>Edit pixels</button><button class="primary" id="save"><i i="export"></i>Export GIF</button></header>
+<button id="game" title="Locate your game folder to load units, palettes and weapons"><i i="grid"></i>Game sprites<span id="gameCount"></span></button><button id="armory" title="Browse, draw and test weapon sheets"><i i="sword"></i>Weapons</button><button id="open"><i i="folder"></i>Open sheets</button><button id="edit" disabled><i i="pencil"></i>Edit pixels</button><button id="fastAdvanced" title="Compare, select, layer and shade sprites" disabled><i i="layers"></i>Advanced</button><button class="primary" id="save"><i i="export"></i>Export GIF</button></header>
 <main>
 <aside id="library">
 <div class="unit"><canvas id="portrait" width="86" height="94"></canvas><div><button class="plain" id="switch"><span id="unitName">Open a sprite</span><i i="down"></i></button><p id="kind">No sheets loaded</p></div></div>
@@ -25,7 +25,7 @@
 <div id="stRight" class="over"><button id="bg" title="Change background"><i i="checker"></i></button><button id="guides" title="Toggle pivot guides (G)"><i i="cross"></i></button><button id="skin" title="Show previous pose (O)"><i i="onion"></i></button></div>
 <div id="stBottom" class="over"><button id="minus" title="Zoom out">−</button><button id="fit" title="Fit animation to stage">Fit</button><button id="plus" title="Zoom in">+</button></div>
 <span class="over" id="coords"></span><div id="warn" hidden></div>
-<div id="welcome" hidden><div class="dropicon"><i i="layers"></i></div><h1>Preview your sprite</h1><p>Drop both body PNGs or a single grid here.</p><button class="primary" id="connect"><i i="folder"></i>Locate game folder</button><button id="start"><i i="folder"></i>Choose sheets</button><button id="newBlank">New blank sprite</button><p class="small">You can also run Start Sprite Studio.cmd for automatic loading.</p></div></div>
+<div id="welcome" hidden><div class="dropicon"><i i="layers"></i></div><h1>Preview your sprite</h1><p>Drop both body PNGs or a single grid here.</p><button class="primary" id="connect"><i i="folder"></i>Locate game folder</button><button id="start"><i i="folder"></i>Open sheets or project</button><button id="newBlank">New blank sprite</button><p class="small">You can also run Start Sprite Studio.cmd for automatic loading.</p></div></div>
 <div id="transport">
 <div class="controls"><button id="restart" title="Restart (Home)" class="plain"><i i="rewind"></i></button><button id="prev" title="Previous frame (←)" class="plain"><i i="prev"></i></button>
 <button id="play" title="Play or pause (Space)" class="primary"><i i="pause"></i></button><button id="next" title="Next frame (→)" class="plain"><i i="next"></i></button>
@@ -60,7 +60,8 @@
 </main>
 <div id="drop" hidden>Drop your sheets to preview</div><div id="toast" hidden role="status"></div>
 <dialog id="dialog"><div class="title"><h2 id="dTitle"></h2><div class="spacer"></div><button class="plain" id="close" title="Close"><i i="close"></i></button></div><div id="content"></div></dialog>
-<input type="file" id="dataFiles" webkitdirectory multiple hidden><input type="file" accept="image/png,.png,.html" multiple hidden id="files"><input type="file" accept="image/png" hidden id="gearfile">
+<input type="file" id="dataFiles" webkitdirectory multiple hidden><input type="file" accept="image/png,.png,.html,.torstudio" multiple hidden id="files"><input type="file" accept="image/png" hidden id="gearfile">
+<dialog id="workbench" aria-label="Advanced sprite editor"></dialog>
 <dialog id="weapons" aria-label="Weapons"></dialog>
 <dialog id="aux" aria-label="Water and aura"></dialog><dialog id="editor" aria-label="Pixel editor"></dialog>
 <script type="application/json" id="light">"@@LIGHT@@"</script><script type="application/json" id="motion">"@@MOTION@@"</script><script type="application/json" id="samples">@@SAMPLES@@</script>

@@ -61,6 +61,16 @@ function openEditor(first=null,session=null){
   $('pencils').insertAdjacentHTML('beforeend','<button id="wpRotate" title="Rotate the current cell 90 degrees clockwise">Turn</button><button id="wpVertical" title="Flip this cell vertically">Flip Y</button><button id="wpReset" title="Restore this cell to how it looked when you opened the editor">Reset</button>')
   $('edAction').insertAdjacentHTML('afterend','<div class="row wpNavigation"><button id="wpPrev" title="Previous attack frame">'+icon('prev',14)+'</button><input type="range" id="wpSeek" aria-label="Preview tick" min="0"><button id="wpNext" title="Next attack frame">'+icon('next',14)+'</button></div><div class="row wpNavigation"><select id="wpDir" aria-label="Preview facing">'+options(facing.map((s,i)=>[i,s]),session.dir)+'</select><label title="Preview height. Each +1 raises the weapon by four native pixels.">Offset <input type="number" id="wpOffset" min="-128" max="127" value="'+session.offset+'"></label></div><div id="wpUsage"></div>')
  }
+ if(!w){
+  const b=el('button','',icon('layers')+'Advanced')
+  b.id='edAdvanced';b.title='Compare frames, draw in layers, keep scratch sheets and save a Studio project.'
+  $('edName').after(b)
+  b.onclick=()=>{
+   const start=pos
+   finish(true)
+   advancedEditor(unit,start)
+  }
+ }
  dlg.showModal()
  const c=$('pixelGrid'),scroll=$('edScroll'),status=$('edHint')
  const say=s=>status.textContent=s
@@ -418,7 +428,8 @@ function openEditor(first=null,session=null){
   }
   unit=original;gearOn=originalGear
   if(keep&&changedArt&&!w){
-   if(original.draft){library[library.indexOf(original)]=work}
+   if(original.advanced){delete work.advanced;work.name=original.name+" · Flat";work.draft=true;library.push(work)}
+   else if(original.draft){library[library.indexOf(original)]=work}
    else{work.name=original.name+' · Edit';work.draft=true;delete work.key;library.push(work)}
    const view=direction,z=zoom,px=panX,py=panY
    activate(work);direction=view;zoom=z;panX=px;panY=py

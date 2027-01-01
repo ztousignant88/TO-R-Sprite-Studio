@@ -14,16 +14,17 @@ assert(shared.includes('async function readGameLibrary('))
 const library = read('editor-readers.js') + shared
 const order = [
   'icons', 'engine', 'stage', 'input', 'export', 'game', 'folders',
-  'pixels', 'palette', 'guides', 'weapons', 'editor', 'effects', 'helpers', 'main'
+  'pixels', 'palette', 'guides', 'weapons', 'editor', 'effects', 'helpers', 'advanced-data', 'advanced', 'main'
 ]
 const marks = JSON.parse(read('landmarks.json'))
 assert.equal(marks.length,34)
 const ui = order.map(name=>read(name+'.js')).join('\n')
   .replace('@@WRITER@@',()=>read('gif-writer.js'))
   .replace('@@LANDMARKS@@',()=>JSON.stringify(marks))
-const script = library+'\n'+ui
+const model = ['conv48','local-52'].map(n=>fs.readFileSync(new URL('src/'+n+'.bin',import.meta.url)).toString('base64'))
+const script = library+'\n'+ui.replace('@@MODEL@@',()=>JSON.stringify(model)).replace('@@WORKER@@',()=>JSON.stringify(read('forward.js')))
 new vm.Script("'use strict';\n"+script)
-const css = ['studio','editor','weapons'].map(name=>read(name+'.css')).join('\n')
+const css = ['studio','editor','weapons','advanced'].map(name=>read(name+'.css')).join('\n')
 const decode = key => JSON.parse(inflateSync(Buffer.from(read(key+'.b64'),'base64')))
 const motion = decode('tracks'), lights = decode('light')
 assert.equal(motion.banks.length,12)

@@ -214,7 +214,7 @@ function activate(u){
  clip??=items[0];$('find').value='';$('welcome').hidden=true;$('list').replaceChildren()
  $('kind').textContent=(unit.bank>=10?'Special':unit.bank?'Large monster':'Humanoid')+' · Bank '+bank.num;$('kind').title=bank.name
  $('unitName').textContent=unit.name;$('unitName').title=unit.name
- $('edit').disabled=false;$('gear').hidden=!equipped()&&!items.some(a=>a.weapon);$('size').textContent=u.grid?u.grid.cols+' × '+u.grid.rows+' grid':'Body pages · '+u.pages.filter(Boolean).length+'/2'
+ $('edit').disabled=$('fastAdvanced').disabled=false;$('gear').hidden=!equipped()&&!items.some(a=>a.weapon);$('size').textContent=u.grid?u.grid.cols+' × '+u.grid.rows+' grid':'Body pages · '+u.pages.filter(Boolean).length+'/2'
  let total=u.poses.filter(Boolean).length
  $('coverage').textContent=total+' / '+u.poses.length+' poses'
  $('coverage').title=unit.bank?'Available poses for this family':'28 grounded poses plus 6 flight poses'

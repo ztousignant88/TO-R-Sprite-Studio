@@ -137,7 +137,7 @@ function convertBody(){
    const pal=+$('mapBank').value
    const m=mapToBodyPalette(input.pages,gamePalettes[pal])
    copy={...input,name:input.name+' · P'+pad(pal),pages:m.pages,pal,indices:m.pages.map(p=>p?.slots),draft:true}
-   delete copy.key;delete copy.ownPalette;delete copy.nativePalette;delete copy.importedIndexed
+   delete copy.key;delete copy.advanced;delete copy.ownPalette;delete copy.nativePalette;delete copy.importedIndexed
    copy.poses=slice(copy)
    $('mapResult').textContent='P'+pad(pal)+' · '+m.used+' colours'
    $('mapStats').textContent=m.changed.toLocaleString()+' of '+m.visible.toLocaleString()+' visible pixels recoloured · '+m.soft.toLocaleString()+' partial alpha · Mean RGB change '+m.error.toFixed(1)+'/255'

@@ -1,0 +1,95 @@
+#workbench{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;overflow:hidden;background:#10161b;border:0;border-radius:0;font-size:13px;--ax:#77e4c3}
+#workbench[open]{display:grid;grid-template-rows:59px minmax(0,1fr) 34px}
+#workbench [hidden]{display:none!important}
+#workbench :is(button,select,input[type=number],input[type=text],input[type=search]){height:31px;font-size:12px;padding:0 9px;min-width:0;white-space:nowrap}
+#workbench button{flex-shrink:0;gap:6px;justify-content:center}
+#workbench button:disabled{opacity:.42;cursor:default}
+#workbench button[aria-pressed=true]{border-color:#467c70;color:var(--ax);background:#213f3b}
+#workbench select{background-color:#1a232a}
+.axRow{display:flex;align-items:center;gap:7px;min-width:0}.axRow .spacer{flex:1}
+.axHead,.axBottom,.axBar,.axCompare,.axFrames{background:#181f25;border-bottom:1px solid #303940;padding:0 15px}
+.axHead b{display:flex;align-items:center;gap:8px;color:var(--ax);font-size:16px}
+#axTitle{margin-left:8px;color:#cfdae3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:1px solid #3b474f;padding-left:15px}
+#axStandard{margin-right:13px}
+.axMain{display:grid;grid-template-columns:minmax(0,1fr) 308px;min-height:0}
+.axDesk{display:grid;grid-template-rows:47px minmax(0,1fr) 48px 47px 98px;min-width:0;min-height:0}
+.axBar b{height:24px;border-left:1px solid #39434c;margin:0 3px}
+#workbench :is(#axUndo,#axRedo,#axMore,#axLess){font-size:18px;width:31px;padding:0}
+#axFit{width:52px}
+.axViews{min-height:0;gap:1px;align-items:stretch;background:#354149}
+.axTools{display:flex;flex-direction:column;gap:5px;background:#171f25;padding:9px 7px;overflow-y:auto}
+#workbench .axTools button{height:35px;width:35px;padding:0;border-color:transparent;background:transparent;color:#b5c2cc}
+#workbench .axTools button:hover{background:#303e49;color:white}
+#workbench .axTools button[aria-pressed=true]{background:#26463f;color:var(--ax);border:1px solid #43756b}
+.axTools button:nth-child(6){margin-top:13px}
+.axPane{flex:1;min-width:0;display:grid;grid-template-rows:44px minmax(0,1fr) 29px;background:#10161b}
+.axPaneBar{padding:0 10px;background:#1b2229}
+.axPane.axActive .axPaneBar{box-shadow:inset 0 -2px var(--ax);background:#1e302f}
+.axPane .axDot{width:7px;height:7px;border-radius:50%;background:#7d909d;flex-shrink:0}
+.axPane.axRead .axDot{background:var(--amber)}
+.axPane.axActive .axDot{background:var(--ax)}
+.axPaneBar select:first-of-type{flex:1}
+#workbench .axPaneBar select{background:transparent;border:1px solid #ffffff14;padding:0 5px}
+#workbench option,#workbench optgroup{background:#182129}
+.axPane canvas{width:100%;height:100%;min-height:0;display:block;touch-action:none;outline:none}
+.axMeta{font:12px Consolas,monospace;color:#a3b3c1;background:#151c21;padding:0 10px}
+.axCompare{border-top:1px solid var(--border);overflow-x:auto}
+#axOpacity{width:70px}
+.axFrames{color:var(--muted);font-size:12px;border:none}
+.axFrames strong{color:var(--text);font-size:13px}
+#axFilm{display:flex;align-items:center;overflow-x:auto;gap:6px;padding:0 10px 3px;background:#181f25;position:relative}
+#workbench #axFilm button{width:72px;height:78px;position:relative;padding:0;border-radius:7px;background:#11181e}
+#axFilm button span{font:10px Consolas,monospace;background:#10161bd9;position:absolute;bottom:2px;left:4px;padding:0 2px;color:#a5b4c0}
+#workbench #axFilm button.current{border-color:var(--ax);background:#1a3535}
+#workbench #axFilm button.marked:after{content:'✓';color:#12181a;background:#efbd7e;position:absolute;right:3px;top:3px;border-radius:4px;width:16px}
+#axFilm canvas,#axMotion{image-rendering:pixelated}
+.axSide{background:#182027;border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0;min-width:0}
+.axPlayback,.axKeys,.axPanels{padding:10px 13px}
+#axMotion{width:calc(100% - 26px);margin:0 13px;background:linear-gradient(115deg,#11171c,#151e24);border-radius:7px;border:1px solid #34414a;min-height:78px;max-height:147px;object-fit:contain}
+#axPlay{width:35px}
+#axTime{color:#9cabb5;font:12px Consolas,monospace}
+#axAction{flex:1}#axSeek{margin:0 14px 12px;height:12px}
+.axTabs{gap:0;border-block:1px solid var(--border);padding:0 6px}
+#workbench .axTabs button{flex:1;padding:0 4px;background:none;border:none;color:#a6b2bd;border-radius:0;height:38px}
+#workbench .axTabs button[aria-pressed=true]{box-shadow:inset 0 -2px var(--ax);color:var(--ax)}
+.axPanels{flex:1;overflow:auto;min-height:0;padding:14px}
+.axPanels>div{display:flex;flex-direction:column;gap:12px}
+#workbench label{display:flex;align-items:center;gap:7px;line-height:1.4;font-size:12px;margin:0}
+#workbench label :is(input[type=range],select){flex:1;min-width:0}
+#workbench input[type=color]{width:36px;height:30px;padding:2px;border:1px solid #536470;border-radius:6px;background:transparent}
+#axHex{font:12px Consolas,monospace}
+#axSwatches{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}
+#workbench #axSwatches button{height:auto;min-height:0;aspect-ratio:1;border-radius:2px;padding:0;border:none}
+#axSwatches button.axInkOn{outline:2px solid white;box-shadow:inset 0 0 0 1px black;z-index:1}
+#workbench p,#axWhy{font-size:12px;line-height:1.5;color:var(--muted);margin:0}
+#axStack .axRow{border:1px solid transparent;padding:3px;gap:3px;border-radius:6px}
+#workbench #axStack button{border:0;background:transparent;padding:0 6px}
+#workbench #axStack button:nth-child(2){flex:1;overflow:hidden;justify-content:flex-start}
+#axStack .axRow.axLayerOn{background:#263e3c;border-color:#47776b;color:var(--ax)}
+#axStack button:hover{color:var(--ax)}
+.axXY label{flex:1;min-width:0}.axXY input{width:100%}
+.axPanels hr{border:0;border-top:1px solid var(--border);width:100%;margin:4px 0}
+#axProposal{background:#293630;color:#bcf5df;padding:12px;border-top:1px solid #456359}
+#axReview{margin-bottom:9px}
+.axBottom{border-top:1px solid #33404b;background:#1d272e;color:#c8d6df;font-size:12px;line-height:1.25;gap:8px}
+#axStatus{min-width:0}
+#workbench #axLayerJump{height:25px;color:var(--ax);background:none;border:none}
+#axPop{padding:20px;width:425px;max-height:83vh}#axPop h2{font-size:18px;margin-bottom:14px}
+#axPopBody{display:grid;gap:11px}
+#axRefs{max-height:35vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+#workbench #axRefs button{justify-content:flex-start}
+#axErr{color:var(--amber)}
+#axPop input{max-width:100%;width:100%;background:#141d23;color:var(--text);border:1px solid #44515b;border-radius:5px}
+#axPop label{flex-direction:column;align-items:flex-start}
+@media(max-width:1190px){.axMain{grid-template-columns:minmax(0,1fr) 270px}.axBar,.axCompare,.axFrames{padding:0 7px;gap:4px;overflow-x:auto}#workbench .axDesk :is(button,select){padding:0 6px;font-size:11px}.axPaneBar{gap:4px;padding:0 5px}#axOpacity{width:53px}}
+@media(max-height:780px){.axDesk{grid-template-rows:42px minmax(0,1fr) 42px 40px 84px}#workbench[open]{grid-template-rows:48px minmax(0,1fr) 36px}#workbench #axFilm button{height:66px}#workbench .axTools button{height:30px}.axTools{gap:2px}#axMotion{height:100px}.axPlayback,.axKeys{padding:6px 12px}}
+@media(max-width:930px){.axHead,.axBar,.axFrames{overflow:auto}#axStandard{margin-right:0}.axViews{overflow:auto}.axPane{min-width:230px}.axHead{padding:0 8px}.axSide{min-width:225px}.axMain{grid-template-columns:minmax(0,1fr) 235px}.axTools{padding:6px 3px}}
+
+#axChecks{max-height:49vh;overflow:auto;display:grid;gap:3px}
+#workbench .axCheck{display:grid;grid-template-columns:30px minmax(0,1fr) 72px 34px 35px;gap:6px;font-size:12px;padding:0 8px;align-items:center;text-align:left;font-variant-numeric:tabular-nums}
+#workbench .axCheck span{overflow:hidden;text-overflow:ellipsis}
+.axCheck em{color:var(--amber);font-style:normal}
+#workbench #axSeek{min-width:0;width:calc(100% - 28px)}
+#workbench #axPaintPanel{gap:9px}
+#axWeaponHeight{padding:0 13px 10px}
+#axWeaponHeight input{width:72px}

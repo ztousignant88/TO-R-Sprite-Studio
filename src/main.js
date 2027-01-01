@@ -29,7 +29,7 @@ function controls(){
  click('helpers',helperDialog)
  click('armory',()=>openWeapons())
  click('editWeapon',()=>openWeapons(true))
- click('edit',()=>openEditor());click('newBlank',newSprite);click('game',browseGame)
+ click('fastAdvanced',()=>advancedEditor(unit));click('edit',()=>openEditor());click('newBlank',newSprite);click('game',browseGame)
  click('help',help);click('switch',openFiles);click('open',openFiles);click('start',()=>$('files').click())
  changed('files',()=>{openInput([...$('files').files]);$('files').value=''})
  click('locate',()=>{locate=!locate;$('locate').setAttribute('aria-pressed',locate);atlas()})
@@ -76,7 +76,7 @@ function controls(){
   all.forEach(d=>d.open=openAll);$('expand').title=openAll?'Collapse groups':'Expand all groups'
  })
  document.onkeydown=e=>{
-  if($('weapons').open||$('aux').open||$('editor').open||modal.open||e.ctrlKey||e.altKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&e.target.type!=='range')return
+  if($('workbench').open||$('weapons').open||$('aux').open||$('editor').open||modal.open||e.ctrlKey||e.altKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&e.target.type!=='range')return
   const k=e.key.toLowerCase()
   if(k==='/'){e.preventDefault();$('find').focus();return}
   if(!track)return
@@ -88,9 +88,9 @@ function controls(){
    e.preventDefault();const dir=k==='arrowleft'?-1:1;e.shiftKey?setTick(Math.floor(tick)+dir):step(dir)
   }
  }
- window.ondragover=e=>{e.preventDefault();if(!$('weapons').open&&!modal.open&&!$('editor').open&&!$('aux').open)$('drop').hidden=false}
+ window.ondragover=e=>{e.preventDefault();if(!$('workbench').open&&!$('weapons').open&&!modal.open&&!$('editor').open&&!$('aux').open)$('drop').hidden=false}
  window.ondragleave=e=>{if(!e.relatedTarget)$('drop').hidden=true}
- window.ondrop=e=>{e.preventDefault();$('drop').hidden=true;if(!$('weapons').open&&!$('aux').open&&!$('editor').open&&mode!=='exporting')openInput([...e.dataTransfer.files])}
+ window.ondrop=e=>{e.preventDefault();$('drop').hidden=true;if(!$('workbench').open&&!$('weapons').open&&!$('aux').open&&!$('editor').open&&mode!=='exporting')openInput([...e.dataTransfer.files])}
  new ResizeObserver(screen).observe($('stage'))
 }
 async function start(){

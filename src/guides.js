@@ -45,16 +45,16 @@ function guideTip(kind,n){
 function gripMarks(frame,ox,oy,scale,amount){
  return weaponContacts(frame,amount).map(([x,y])=>[Math.floor(x*scale)-ox,Math.floor(y*scale)-oy])
 }
-function guideHover(x,y,marks,z,n){
+function guideHover(x,y,marks,z,n,settings=guideSettings){
  const tips=[]
  for(const [i,pts] of marks.entries()){
-  if(!guideSettings[['hands','feet','grip'][i]])continue
+  if(!settings[['hands','feet','grip'][i]])continue
   for(const [px,py] of pts){
    const dx=Math.abs(px-x)*z,dy=Math.abs(py-y)*z
    const hit=i===0?Math.hypot(dx,dy)<=Math.max(4,Math.min(22,2.65*z))+2:
     i===1?dx<=Math.max(5,Math.min(35,4.6*z))+2&&dy<=Math.max(4,Math.min(12,z*1.5)):
     Math.max(dx,dy)<=Math.max(7,Math.min(19,1.8*z))+2
-   if(hit){tips.push((i===2?$('refGrip').title:guideTip(i,n))+'  ('+px+', '+py+')');break}
+   if(hit){tips.push((i===2&&settings===guideSettings?$('refGrip').title:guideTip(i,n))+'  ('+px+', '+py+')');break}
   }
  }
  return tips.join('\n')

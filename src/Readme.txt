@@ -1,4 +1,4 @@
-TO:R Sprite Studio
+TO:R Sprite Studio v1.1.0
 Tactics Ogre Reborn  /  Battle sprite editor and preview
 
 Quick start on Windows
@@ -36,7 +36,75 @@ placeholders. No stock sprite sheets or equipment artwork are bundled.
 Open a previous Battle-Sheets.html to import its pre-rendered layers.
 Custom weapons on the stage take priority over those layers.
 
-Drawing and saving
+Advanced mode
+
+Open a sprite and choose Advanced in the top bar or in Edit pixels.
+The left canvas opens on your sprite. The right one starts on another pose.
+Click a canvas header or footer to focus it without drawing. Your active
+canvas has a mint underline. Choose Single for more space.
+
+Reference opens a game actor, an open sprite, the original, a matching pair
+of body PNGs or one still. Reference pixels are read-only. Link poses follows
+the same pose number, Link view connects pan and zoom, and Overlay traces
+the opposite canvas at its pivot. Adjust opacity beside Overlay. The Motion
+preview includes Weapon offset when an action uses a weapon. Each +1 raises
+the weapon by four native pixels. Click the preview to edit the current
+pose. Space pauses. Pick a pose while
+paused to inspect it, or drag the motion slider to examine an action.
+For a single still the pivot defaults to 84% down the image.
+
+Use M for a rectangle, Q for a lasso, W for connected pixels or Ctrl-click
+with the wand for all matching colours. Select colour finds every instance
+of the current slot. Escape deselects. Cut, copy and flip operate on the
+current layer. Without a selection they use the cell. Copying from a
+reference focuses the editable canvas. Pasting between palettes matches
+colours to the destination palette.
+
+Ctrl+V starts a floating paste at the same pivot. Drag inside its outline,
+nudge with arrow keys or use Flip X and Flip Y. The original pixels stay in
+place while you position the piece. You can move it back from beyond a cell
+edge. Click outside the outline, press Enter or choose Place to set it down.
+The outline clears. Escape or Cancel paste discards the piece. Ctrl+Z
+cancels a floating paste or undoes a completed placement in one step.
+Changing tool or pose also places the piece. Paste across applies a batch
+directly. V moves an ordinary selection by cutting it from its layer.
+
++ Scratch opens a 160 x 160 page for spare parts or colour studies. Find
+earlier pages in either canvas menu. Each page uses the same layer stack.
+Layers supports up to 12 layers. Rename, reorder, lock or hide them, or
+adjust opacity. Indexed artwork blends into the available palette.
+
+Shift-click pose thumbnails to mark several. The scope menu selects one
+cell, marked poses or all poses for Paste across, Position and Finish. Shared
+rectangles move once. Edit partial overlaps individually. On scratch pages
+these operations only affect that page.
+
+Position previews X and Y shifts, with an option to move all layers and
+follow the body with water and aura settings. Positive Y moves down. Check
+poses lists empty poses, edge contact and size. The delta column compares
+the bottom pixel with the same pose on a reference of the same layout.
+Match reference foot height uses the lowest visible pixel of the opposite
+cell. Check tails, raised feet and flying poses before accepting a shift.
+Edge contact alone does not establish that a pose has been clipped.
+
+Finish previews shading on the active layer with outline and detail
+protection. A selection restricts shading in This cell mode. For PSP-scale
+art, choose 4x pen and Grid. Each brush pixel fills a 4 x 4 block. Preview
+V5 render reads the entire active cell or batch as logical blocks and runs
+the local Lodis enlargement model. It expects indexed Reborn colour slots.
+For an RGB sheet load the game and use Convert to game palette on the stage
+first. Check eyes, small details and silhouettes with Before. Apply keeps
+the result as one undo step. Discard cancels the preview.
+
+Save project (Ctrl+S) downloads a layered .torstudio file. Use Open sheets
+to reopen it. This file contains the actual reference and scratch artwork.
+To detach a reference, choose Reference and Current sprite. Export makes a
+flat copy from visible layers and excludes guides, scratch and references.
+Scratch export is separate. Done leaves a copy in Open sheets until you
+close the tab. Making changes in Standard creates a separate, flattened
+copy. Save a project before leaving if you want to keep the layers.
+
+Drawing and saving in Standard
 
 Edit pixels opens the current pose at its original dimensions. Paint with B,
 erase with E or the right mouse button, pick a colour with I or Alt, fill
